@@ -122,7 +122,7 @@ html[lang=ar]{--display:'Bebas Neue','IBM Plex Sans Arabic',sans-serif;--body:'A
 html[lang=ar] [lang=en]{--dw:400}
 html[lang=ar] body :not([lang=en]){letter-spacing:0!important}
 html[lang=ar] .stm,html[lang=ar] .q,html[lang=ar] .acard h4,html[lang=ar] .plan h3{line-height:1.3}
-html[lang=ar] .logos,html[lang=ar] .cta .mq,html[lang=ar] .pgrid{direction:ltr}
+html[lang=ar] .logos,html[lang=ar] .cta .mq{direction:ltr}
 html[lang=ar] input[type=email],html[lang=ar] input[type=tel]{direction:ltr;text-align:right}
 html[lang=ar] .loc .ph,html[lang=ar] .loc .g{direction:ltr;text-align:center}
 html[lang=ar] .nav-links a{font-size:max(13rem,12px)}
@@ -269,22 +269,10 @@ html[lang=ar] .badge .ring text{font:600 19px 'IBM Plex Sans Arabic',sans-serif}
 @media(max-width:819px){.stats .nums{grid-template-columns:1fr;gap:40rem}.stats .nums b{font-size:96rem;line-height:96rem}.stats .c{display:none}.stats .nums p{width:auto}.exp{margin-top:120rem;padding-bottom:420rem}.exp h3{font-size:56rem;line-height:56rem;letter-spacing:-2.5rem}.exp h4{font-size:30rem}.oval{width:190rem;height:84rem;font-size:26rem;letter-spacing:4rem}.o1{left:10rem;top:260rem}.o2{left:190rem;top:240rem}.o3{left:90rem;top:340rem}.bigtxt{font-size:170rem;line-height:170rem;letter-spacing:-9rem;left:-30rem;width:450rem}.rings{width:700rem;height:700rem;top:300rem}}
 
 
-/* playground */
-.play{padding:150rem 0 0;overflow:hidden}
-.play h2{font:var(--dw) 64rem/64rem var(--display);letter-spacing:-3.2rem;width:230rem;padding-left:var(--pad);box-sizing:content-box}
-.pgrid{display:grid;grid-template-columns:repeat(3,300rem);gap:16rem;justify-content:center;transform:rotate(-12deg) scale(1.15);margin:140rem 0 120rem}
-.pgrid div:nth-child(2n){margin-top:80rem}
-.pgrid img{width:100%;height:410rem;object-fit:cover;border-radius:6rem}
-.pcap{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:0 var(--pad)}
-.pcap p{color:#F5EFE3;width:270rem;align-self:end}
-.words{font:var(--dw) 64rem/64rem var(--display);letter-spacing:-3.2rem;padding-left:0;justify-self:start;margin-left:-8rem}
-.words span{display:block;color:var(--dim);transition:color .4s}.words span.on{color:#F5EFE3}
-.words{margin-left:0}
 .q{width:560rem;margin:260rem auto 0;text-align:center;font:var(--dw) 48rem/52rem var(--display);letter-spacing:-2rem}
 .q .w{color:#666;transition:color .25s}
 .qa{padding:60rem var(--pad) 0}
 .qa b{display:block;font:500 32rem/40rem var(--body);letter-spacing:-.32rem}.qa span{font-size:18rem;line-height:28rem;color:var(--mute)}
-@media(max-width:819px){.play{padding-top:80rem}.play h2{font-size:42rem;line-height:44rem;width:auto}.pgrid{grid-template-columns:repeat(3,120rem);gap:8rem;margin:90rem 0 70rem}.pgrid img{height:170rem}.pgrid div:nth-child(2n){margin-top:30rem}.pcap{grid-template-columns:1fr;gap:26rem}.words{font-size:42rem;line-height:44rem}.q{width:calc(100% - 32rem);font-size:30rem;line-height:34rem;margin-top:120rem}}
 
 /* pricing */
 .pricing{padding-top:120rem}
@@ -388,7 +376,7 @@ html.loading,html.loading body{overflow:hidden}
   var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];
   var fresh=!nav||nav.type==="navigate";
   var internal=document.referrer&&document.referrer.indexOf(location.origin)===0;
-  var home=/\/(index\.html)?$/.test(location.pathname);
+  var home=/\/(index\.html)?$/.test(location.pathname)&&location.hash.length<2;
   if(force||(home&&fresh&&!internal)){d.classList.add("loading");setTimeout(function(){d.classList.remove("loading")},3400)}
 }catch(e){}})();
 </script>
@@ -403,17 +391,17 @@ html.loading,html.loading body{overflow:hidden}
 
 <header class="site-header" id="hd">
   <div class="site-header__bar">
-    <nav class="nav-links" aria-label="Primary"><a href="#about">About</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#works">Portfolio</a></nav>
-    <a class="logo" href="#top" aria-label="Ta2m Studio home"><img class="lg-l" src="img/logo.webp" alt="Ta2m Studio" width="480" height="256"><img class="lg-d" src="img/logo-dark.webp" alt="" width="480" height="256"></a>
+    <nav class="nav-links" aria-label="Primary"><a href="/about">About</a><a href="/services">Services</a><a href="/pricing">Pricing</a><a href="/works">Portfolio</a></nav>
+    <a class="logo" href="/" aria-label="Ta2m Studio home"><img class="lg-l" src="img/logo.webp" alt="Ta2m Studio" width="480" height="256"><img class="lg-d" src="img/logo-dark.webp" alt="" width="480" height="256"></a>
     <div class="nav-end">
-      <nav class="nav-links" aria-label="More"><a href="#stats">Stats</a><a href="#playground">Playground</a></nav>
+      <nav class="nav-links" aria-label="More"><a href="/stats">Stats</a></nav>
       <a class="lang-btn" id="langBtn" href="?lang=en" hreflang="en" lang="en">EN</a>
-      <a class="nav-cta" href="#contact">Contact<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="nav-cta" href="/contact">Contact<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
     </div>
   </div>
 </header>
-<nav class="menu" id="menu" aria-label="Main" inert><small>Menu</small><a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#works">Portfolio</a><a href="#stats">Stats</a><a href="#playground">Playground</a><a href="#contact">Contact</a></nav>
+<nav class="menu" id="menu" aria-label="Main" inert><small>Menu</small><a href="/">Home</a><a href="/about">About</a><a href="/services">Services</a><a href="/pricing">Pricing</a><a href="/works">Portfolio</a><a href="/stats">Stats</a><a href="/contact">Contact</a></nav>
 <div class="toast" id="toast" role="status"></div>
 <dialog class="rdlg" id="rdlg" aria-label="Reel"><button class="rx" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button><div class="rbox"></div></dialog>
 <div class="fab" id="fab">
@@ -498,18 +486,6 @@ html.loading,html.loading body{overflow:hidden}
 
 </div>
 
-<div class="page" data-page="playground">
-<!-- PLAYGROUND -->
-<section class="play" id="playground">
-  <h2 data-r>Ta2m’s Playground</h2>
-  <div class="pgrid" id="pg" aria-hidden="true"></div>
-  <div class="pcap">
-    <p data-r>/ Our works showreel showcases<br>all beautiful works we’ve done/</p>
-    <div class="words" id="words" aria-label="Bespoke Dynamic Brand Experience"><span class="on">Bespoke</span><span>Dynamic</span><span>Brand</span><span>Experience</span></div>
-  </div>
-</section>
-
-</div>
 
 <div class="page" data-page="pricing">
 <!-- PRICING -->
@@ -530,7 +506,7 @@ html.loading,html.loading body{overflow:hidden}
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
-  <div class="pad"><h2 class="d" data-r>Contact<br>Form</h2><p class="lead" data-r>Drop us a line, we’ll reponse you in 24 hours.</p></div>
+  <div class="pad"><h2 class="d" data-r>Contact<br>Form</h2><p class="lead" data-r>Drop us a line, we’ll respond within 24 hours.</p></div>
   <form class="fcard" id="cf" novalidate data-r>
     <div class="fld"><label for="em">Your Email</label><input id="em" type="email" autocomplete="email"></div>
     <div class="fld"><label for="ph">Your Phone</label><input id="ph" type="tel" autocomplete="tel"></div>
@@ -545,14 +521,14 @@ html.loading,html.loading body{overflow:hidden}
 </main>
 
 <footer>
-  <a class="btn vw" href="#works">View Portfolio</a>
+  <a class="btn vw" href="/works">View Portfolio</a>
   <div class="cols">
-    <div><h4>Menu</h4><a href="#top">Home</a><a href="#about">ABOUT US</a><a href="#works">PORTFOLIO</a><a href="#contact">CONTACT US</a></div>
+    <div><h4>Menu</h4><a href="/">Home</a><a href="/about">ABOUT US</a><a href="/works">PORTFOLIO</a><a href="/contact">CONTACT US</a></div>
     <div><h4>Follow</h4><a href="https://www.instagram.com/ta2mstudio/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://www.facebook.com/Ta2mStudio" target="_blank" rel="noopener">FACEBOOK</a><a href="https://www.tiktok.com/@bsholaonline" target="_blank" rel="noopener">TIKTOK</a><a href="https://www.youtube.com/@Ta2mStudio" target="_blank" rel="noopener">YOUTUBE</a></div>
     <div><h4>Contact</h4><a href="mailto:amr@amreltanany.com" lang="en" dir="ltr">amr@amreltanany.com</a><a href="tel:+201119708154" lang="en" dir="ltr">+20 111 970 8154</a><a href="https://wa.me/201119708154" target="_blank" rel="noopener">WHATSAPP</a></div>
   </div>
   <div class="fw" aria-hidden="true">TA2M</div>
-  <div class="fbot"><span>© 2026 Ta2m. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+  <div class="fbot"><span>© 2026 Ta2m. All rights reserved.</span><a href="/">Back to top ↑</a></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -571,7 +547,27 @@ const T={
 'A phone showing the Ta2m Studio logo resting on a black rock':'موبايل عليه لوجو طقم ستوديو فوق صخرة سودا',
 'As a tight-knit team of experts, we create memorable and emotional websites, digital experiences, and native apps.':'Ta2m Studio ستوديو مصري بيبني للبراند هويته كلها في مكان واحد: التصوير والتصميم والموقع، وكلهم بنفس الروح.',
 '[Over 30+ Skillset]':'[أكتر من ٣٠ مهارة]','[Crafted with passion]':'[معمولة بشغف]','Motion':'موشن','Branding':'هوية','Graphic':'جرافيك',
-'Projects':'مشاريع','All Work':'كل الشغل','Coming soon':'قريبًا','Follow':'تابعنا','Contact':'تواصل','INSTAGRAM':'إنستجرام','FACEBOOK':'فيسبوك','TIKTOK':'تيك توك','YOUTUBE':'يوتيوب','WHATSAPP':'واتساب','Opening WhatsApp with your request…':'بنفتحلك واتساب بطلبك…','Reel':'ريل','Instagram reel':'ريل إنستجرام',
+'Projects':'مشاريع','Construction Company':'شركة مقاولات',
+'A corporate website for an Egyptian construction and investments firm: services, projects and how to get a quote.':'موقع لشركة مقاولات واستثمارات مصرية: الخدمات والمشاريع وإزاي تطلب عرض سعر.',
+'Dental Clinic':'عيادة أسنان',
+'A calm website for a dental clinic with clear services and easy appointment booking.':'موقع هادي لعيادة أسنان، الخدمات فيه واضحة وحجز المواعيد سهل.',
+'Architecture & Engineering':'هندسة ومعمار',
+'A corporate website for an architecture and engineering firm with project showcases and an enquiry form.':'موقع لمكتب هندسة ومعمار فيه عرض للمشاريع وفورم للاستفسار.',
+'Furniture Store':'متجر أثاث',
+'A minimal online store for a modern furniture brand with large product photography.':'متجر أونلاين بسيط لبراند أثاث مودرن بصور منتجات كبيرة.',
+'A sneaker storefront with a scroll-driven hero, live colour switching and a best-sellers carousel.':'متجر كوتشيات بواجهة بتتحرك مع السكرول وتغيير ألوان مباشر وعرض للأكثر مبيعًا.',
+'Coffee & Bakery':'كافيه ومخبز',
+'A coffee shop and bakery store with a time-of-day bake slider, a cake builder and pre-orders.':'موقع لكافيه ومخبز فيه المخبوزات حسب وقت اليوم وتصميم التورتة والطلب المسبق.',
+'Racing Driver':'سواق سباقات',
+'A cinematic portfolio for a GT3 racing driver with an immersive contact experience.':'بورتفوليو سينمائي لسواق سباقات GT3 بتجربة تواصل مميزة.',
+'Interactive UI':'واجهة تفاعلية',
+'A creative interface where a mask follows the mouse or finger to reveal a second image underneath.':'واجهة إبداعية فيها قناع بيمشي مع الماوس أو الصباع ويكشف صورة تانية تحته.',
+'Developer Portfolio':'بورتفوليو مطوّر',
+'A fast personal portfolio for a developer, with smooth motion and interactive project cards.':'بورتفوليو شخصي سريع لمطوّر بحركة ناعمة وكروت مشاريع تفاعلية.',
+'A bold one-page portfolio for a software developer: clean architecture, reliable APIs, seamless web.':'بورتفوليو من صفحة واحدة لمطوّر سوفتوير بتصميم جريء.',
+'Resume Website':'سيرة ذاتية أونلاين',
+'A tabbed resume website showing a developer’s skills, experience and projects.':'موقع سيرة ذاتية بتابات بيعرض مهارات المطوّر وخبرته ومشاريعه.',
+'All Work':'كل الشغل','Coming soon':'قريبًا','Follow':'تابعنا','Contact':'تواصل','INSTAGRAM':'إنستجرام','FACEBOOK':'فيسبوك','TIKTOK':'تيك توك','YOUTUBE':'يوتيوب','WHATSAPP':'واتساب','Opening WhatsApp with your request…':'بنفتحلك واتساب بطلبك…','Reel':'ريل','Instagram reel':'ريل إنستجرام',
 '< 5,000 EGP':'أقل من ٥٬٠٠٠ جنيه','5,000 - 10,000 EGP':'٥٬٠٠٠ - ١٠٬٠٠٠ جنيه','10,000 - 25,000 EGP':'١٠٬٠٠٠ - ٢٥٬٠٠٠ جنيه','25,000+ EGP':'أكتر من ٢٥٬٠٠٠ جنيه',
 'Most popular':'الأكتر طلبًا','Steady':'ثبات','Scale':'نمو','Full team':'فريق كامل','Build your own':'اعملها بنفسك',
 'Accounts':'أكاونتس','Stability Zone':'منطقة الثبات','Ready to Grow':'جاهز تكبر','Partners':'بارتنرز','Custom Plan':'باكدج على مقاسك','CUSTOM':'على مقاسك','EGP / month':'جنيه / شهر',
@@ -620,7 +616,7 @@ const T={
 'Scheduled Quality Checks Included':'مراجعات جودة بمواعيد ثابتة','Get This Plan':'اختار الباكدج دي','CONTACT':'كلّمنا','/ project':'/ للمشروع',
 'Location':'مكاننا','Looking up at a tall black and white building':'مبنى عالي بالأبيض والأسود',
 'We bring you our':'بنقدّملك','Greatest Work':'أحسن شغل عندنا','Let’s Get':'يلا','Started':'نبدأ','Contact Us':'كلّمنا',
-'Form':'دلوقتي','Drop us a line, we’ll reponse you in 24 hours.':'ابعتلنا وهنرد عليك خلال ٢٤ ساعة.',
+'Form':'دلوقتي','Drop us a line, we’ll respond within 24 hours.':'ابعتلنا وهنرد عليك خلال ٢٤ ساعة.',
 'Your Email':'إيميلك','Your Phone':'رقم موبايلك','Your Message':'رسالتك','Select your budget':'اختار ميزانيتك','Send Request':'ابعت الطلب','< $1000':'أقل من $1,000',
 'Please enter a valid email.':'اكتب إيميل صحيح.','Please tell us a little about your project.':'احكيلنا شوية عن مشروعك.',
 'Thank you! We’ll respond within 24 hours. (Demo: nothing was sent.)':'شكرًا! هنرد عليك خلال ٢٤ ساعة. (ديمو: مفيش حاجة اتبعتت.)',
@@ -657,9 +653,9 @@ const LG=['l1','l2','l3','l4'];$('#lg').innerHTML=$('#lg2').innerHTML=[...LG,...
 $('#svc').innerHTML=['Shooting & Editing','Web Development','Software Development','Mobile Apps','Graphic Design','Logo & Identity','Social Media Posts','Brand Guidelines','Photo Editing','Ad Creatives','Print & Packaging'].map((t,i)=>[String(i+1).padStart(2,'0'),t]).map(s=>`<li data-r><span class="n">${s[0]}</span><h3>${s[1]}</h3></li>`).join('');
 
 // projects
-const PR=[['01','Web Development','Display Egypt','Outdoor Advertising','w-displayegypt','A bold website for an outdoor advertising agency with 15+ years of billboards, LED screens and events in New Cairo.','https://displayegypt.com/'],['02','Web Development','Qaro2a','Podcast & Publishing','w-qaro2a','A bilingual platform for Arabic books, podcast episodes and publishing, with a store and a space for authors.','https://qaro2a.com/'],['03','Web Development','Shoess','Sneaker Store','w-shoess','An online store for sneakers designed in Cairo, with a model carousel, colour picker and size finder.','https://amreltanany.github.io/shoess/'],['04','Web Development','Velloura','Bakery Website','w-velloura','A playful website for a neighbourhood bakery: the menu, catering and how to visit.','https://amreltanany.github.io/velloura-bakery/'],['05','Web Development','Cairo Creatives','Creative Agency','w-cairocreatives','An illustrated Cairo-at-night website for a creative agency, bilingual with pricing and FAQ.','https://cairocreatives.com/']];
+const PR=[['01','Web Development','Display Egypt','Outdoor Advertising','w-displayegypt','A bold website for an outdoor advertising agency with 15+ years of billboards, LED screens and events in New Cairo.','https://displayegypt.com/'],['02','Web Development','Qaro2a','Podcast & Publishing','w-qaro2a','A bilingual platform for Arabic books, podcast episodes and publishing, with a store and a space for authors.','https://qaro2a.com/'],['03','Web Development','Cairo Creatives','Creative Agency','w-cairocreatives','An illustrated Cairo-at-night website for a creative agency, bilingual with pricing and FAQ.','https://cairocreatives.com/'],['04','Web Development','SAM Construction','Construction Company','w-sam','A corporate website for an Egyptian construction and investments firm: services, projects and how to get a quote.','https://samconstructions-eg.com/'],['05','Web Development','TAJ Clinics','Dental Clinic','w-taj','A calm website for a dental clinic with clear services and easy appointment booking.','https://tajclinics-7f4tfgfb.manus.space/'],['06','Web Development','Meridian','Architecture & Engineering','w-meridian','A corporate website for an architecture and engineering firm with project showcases and an enquiry form.','https://amreltanany.github.io/MeridianBuild/'],['07','Web Development','Switch On','Furniture Store','w-switchon','A minimal online store for a modern furniture brand with large product photography.','https://amreltanany.github.io/Switch-On/'],['08','Web Development','Shoess','Sneaker Store','w-shoess','An online store for sneakers designed in Cairo, with a model carousel, colour picker and size finder.','https://amreltanany.github.io/shoess/'],['09','Web Development','Sneaks','Sneaker Store','w-sneaks','A sneaker storefront with a scroll-driven hero, live colour switching and a best-sellers carousel.','https://amreltanany.github.io/sneakers/'],['10','Web Development','Velloura','Coffee & Bakery','w-velloura2','A coffee shop and bakery store with a time-of-day bake slider, a cake builder and pre-orders.','https://amreltanany.github.io/velloura/'],['11','Web Development','Velloura Bakery','Bakery Website','w-velloura','A playful website for a neighbourhood bakery: the menu, catering and how to visit.','https://amreltanany.github.io/velloura-bakery/'],['12','Web Development','Apex//Nine Racing','Racing Driver','w-apex','A cinematic portfolio for a GT3 racing driver with an immersive contact experience.','https://amreltanany.github.io/apex-nine-racing/'],['13','Web Development','Ronin-X','Interactive UI','w-ronin','A creative interface where a mask follows the mouse or finger to reveal a second image underneath.','https://amreltanany.github.io/ronin/']];
 const RL=[['Amr Mossad Visual','Gear Promo Reel','w-reel1','https://www.instagram.com/reel/DaGHhlNIZMa/'],['Coach Sama Foad','Nutrition Reel','w-reel2','https://www.instagram.com/reel/DW1ZuyYCKSk/']];
-$('#projs').innerHTML=`<div class="cat" data-cat="web"><div class="pad"><button class="back" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>All Work</span></button></div><h3 class="ch">Web Development</h3>`+PR.map(p=>`<section class="proj"><div class="row3 pad" data-r><span class="pill-l"><b>Projects</b><i>${p[0]}</i></span><span class="mid"><span class="g">Project Type:</span> ${p[1]}</span><a class="visit" href="${p[6]}" target="_blank" rel="noopener">Visit Website ↗</a></div><a class="imgw reveal" data-r href="${p[6]}" target="_blank" rel="noopener"><img src="${IM(p[4])}" alt="${p[2]} website" loading="lazy"></a><div class="info" data-r><h2>${p[2]}<sup>[${p[0]}]</sup><br>${p[3]}</h2><div class="ab"><b>[About This Project]</b><p>${p[5]}</p></div></div></section>`).join('')+`</div><div class="cat" data-cat="video"><div class="pad"><button class="back" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>All Work</span></button></div><h3 class="ch">Shooting & Editing</h3><section class="reels"><div class="row3 pad" data-r><span class="pill-l"><b>Projects</b><i>0${PR.length+1}</i></span><span class="mid"><span class="g">Project Type:</span> Shooting & Editing</span><span></span></div><div class="rgrid">${RL.map(r=>`<a class="reel" data-r href="${r[3]}" target="_blank" rel="noopener" data-reel><img src="${IM(r[2])}" alt="${r[0]} reel" loading="lazy"><b>${r[0]}</b><span>${r[1]} ↗</span></a>`).join('')}</div></section></div>`;
+$('#projs').innerHTML=`<div class="cat" data-cat="web"><div class="pad"><button class="back" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>All Work</span></button></div><h3 class="ch">Web Development</h3>`+PR.map(p=>`<section class="proj"><div class="row3 pad" data-r><span class="pill-l"><b>Projects</b></span><span class="mid"><span class="g">Project Type:</span> ${p[1]}</span><a class="visit" href="${p[6]}" target="_blank" rel="noopener">Visit Website ↗</a></div><a class="imgw reveal" data-r href="${p[6]}" target="_blank" rel="noopener"><img src="${IM(p[4])}" alt="${p[2]} website" loading="lazy"></a><div class="info" data-r><h2>${p[2]}<br>${p[3]}</h2><div class="ab"><b>[About This Project]</b><p>${p[5]}</p></div></div></section>`).join('')+`</div><div class="cat" data-cat="video"><div class="pad"><button class="back" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>All Work</span></button></div><h3 class="ch">Shooting & Editing</h3><section class="reels"><div class="row3 pad" data-r><span class="pill-l"><b>Projects</b></span><span class="mid"><span class="g">Project Type:</span> Shooting & Editing</span><span></span></div><div class="rgrid">${RL.map(r=>`<a class="reel" data-r href="${r[3]}" target="_blank" rel="noopener" data-reel><img src="${IM(r[2])}" alt="${r[0]} reel" loading="lazy"><b>${r[0]}</b><span>${r[1]} ↗</span></a>`).join('')}</div></section></div>`;
 
 const CATS=[['web','Web Development',PR.length,'w-displayegypt'],['video','Shooting & Editing',RL.length,'w-reel1'],['graphic','Graphic Design',0,'']];
 $('#cgrid').innerHTML=CATS.map((c,i)=>c[2]?`<button class="ccard" type="button" data-open="${c[0]}" data-r><span class="cv"><img src="${IM(c[3])}" alt="" loading="lazy"></span><i>0${i+1}</i><b>${c[1]}</b><span class="cc">${c[2]} <span>Projects</span> ↗</span></button>`
@@ -673,8 +669,6 @@ wp.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)ope
 $('#cmq').innerHTML=$('#cmq2').innerHTML=Array(6).fill('<span>Contact Us</span>').join('');
 
 
-// playground
-$('#pg').innerHTML=['cap','street','quote','g33','suit1','suit2'].map(n=>`<div><img src="${IM(n)}" alt="" loading="lazy"></div>`).join('');
 
 // pricing
 const PL=[['/01','Most popular','Accounts','For one brand getting started on social.',['Accounts: 1','6 post designs / account','3 reels / account (client footage)','Platforms: 2 / account','+ Add-ons'],'3,000','EGP / month',1],['/02','Steady','Stability Zone','Steady content, every month.',['12 post designs','4 reels (client footage)','Platforms: 3','+ Add-ons'],'5,000','EGP / month',0],['/03','Scale','Ready to Grow','For brands ready to scale.',['20 post designs','10 reels (client footage)','Platforms: all','+ Add-ons'],'10,000','EGP / month',0],['/04','Full team','Partners','Your full creative team.',['20 post designs','10 reels (client footage)','Platforms: all','Monthly content plan & scheduling','Moderation, 6 hours a day','Ad campaign management (ad spend not included)','Website (portfolio, landing page)','Visual identity','Monthly performance report'],'25,000','EGP / month',0],['/05','Build your own','Custom Plan','Pick only what you need.',['Post design: 150 EGP / post','Reel: 600 EGP / reel','Long video: 150 EGP / minute','Platform: 200 EGP / platform','Moderation, 6 hours a day: 2,500 EGP / month','Ad campaign management: 3,000 EGP / month','Website (portfolio, landing page): 5,000 EGP / year','Website management (hosting, design, security): 1,500 EGP / month','Visual identity: 3,000 EGP one-time','Each extra account: +80% on monthly services'],'CUSTOM','',0]];
@@ -736,9 +730,8 @@ onScroll.push(()=>fab.classList.toggle('show',scrollY>innerHeight*.6));
 $('#topBtn').onclick=()=>window.__lenis?window.__lenis.scrollTo(0,{duration:1.4}):scrollTo({top:0,behavior:'smooth'});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
-// hero list highlight cycles; playground words cycle
+// hero list highlight cycles
 (function(){const sp=$$('#wedo span');let i=0;setInterval(()=>{sp[i].classList.remove('on');i=(i+1)%sp.length;sp[i].classList.add('on')},1500)})();
-(function(){const ws=$$('#words span');let i=0;setInterval(()=>{ws[i].classList.remove('on');i=(i+1)%ws.length;ws[i].classList.add('on')},1500)})();
 
 
 // scroll effects: always on (no reduced-motion gate); content stays visible if the CDNs are blocked
@@ -771,7 +764,6 @@ if(window.gsap&&window.ScrollTrigger&&window.Lenis){
     gsap.fromTo(el,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.4,ease:'expo.out',scrollTrigger:st});
     const img=el.tagName==='IMG'?null:el.querySelector('img');
     if(img)gsap.fromTo(img,{scale:1.3},{scale:1,duration:1.4,ease:'expo.out',scrollTrigger:st,clearProps:el.classList.contains('ph')?'transform':''})});
-  gsap.to('#pg',{xPercent:-5,ease:'none',scrollTrigger:{trigger:'.play',start:'top bottom',end:'bottom top',scrub:true}});
   $$('.oval').forEach((o,i)=>gsap.from(o,{scale:.4,opacity:0,rotate:(i-1)*40,duration:1.2,ease:'back.out(1.4)',scrollTrigger:{trigger:'.exp',start:'top 70%'}}));
   });
   // cursor (dot + lagging ring) and magnetic buttons, mouse only
@@ -788,8 +780,8 @@ if(window.gsap&&window.ScrollTrigger&&window.Lenis){
 
 // pages: #about, #services... each open as their own page; back/forward and deep links work
 (()=>{const pages=$$('.page'),keys=pages.map(p=>p.dataset.page),base=document.title;
-  const LABEL={about:'About',services:'Services',works:'Works',stats:'Stats',playground:'Playground',pricing:'Pricing',location:'Location',contact:'Contact'};
-  const SECTION={services:'home'},raw=h=>(h||'').replace(/^.*#/,''),anchorOf=h=>SECTION[raw(h)]?raw(h):null;
+  const LABEL={about:'About',services:'Services',works:'Works',stats:'Stats',pricing:'Pricing',location:'Location',contact:'Contact'};
+  const SECTION={services:'home'},raw=h=>(h||'').replace(/[?#].*$/,'').replace(/^.*\//,'')||(h||'').replace(/^.*#/,''),anchorOf=h=>SECTION[raw(h)]?raw(h):null;
   const keyOf=h=>{const k=raw(h);return SECTION[k]||(keys.includes(k)?k:'home')};
   let cur=null,busy=false,ctx=null;history.scrollRestoration='manual';
   const toTop=()=>window.__lenis?window.__lenis.scrollTo(0,{immediate:true,force:true}):scrollTo(0,0);
@@ -802,13 +794,15 @@ if(window.gsap&&window.ScrollTrigger&&window.Lenis){
       busy=false};
     if(cur&&!first){busy=true;cur.classList.add('is-leaving');setTimeout(enter,380)}else enter()}
   function mark(id){$$('.nav-links a,.menu a').forEach(a=>raw(a.getAttribute('href'))===id&&id!=='home'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-    $('#langBtn').href='?lang='+(AR?'en':'ar')+(id==='home'?'':'#'+id);
+    $('#langBtn').href='/'+(id==='home'?'':id)+'?lang='+(AR?'en':'ar');
     document.title=id==='home'?base:tr(LABEL[id])+' | Ta2m Studio'}
   window.rebind=()=>{toTop();if(ctx)ctx.revert();requestAnimationFrame(()=>{if(window.bindScroll){ctx=bindScroll();ScrollTrigger.refresh()}})};
-  window.goPage=h=>{if(busy)return;const k=keyOf('#'+h),a=anchorOf('#'+h);history.pushState(null,'',k==='home'&&!a?location.pathname+location.search:'#'+(a||k));show(k,false,a)};
-  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();goPage(raw(a.getAttribute('href')))});
-  addEventListener('popstate',()=>show(keyOf(location.hash),false,anchorOf(location.hash)));
-  show(keyOf(location.hash),true,anchorOf(location.hash))})();
+  window.goPage=h=>{if(busy)return;const k=keyOf('#'+h),a=anchorOf('#'+h);history.pushState(null,'','/'+(k==='home'&&!a?'':a||k));show(k,false,a)};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]:not([href^="//"])');if(!a)return;e.preventDefault();goPage(raw(a.getAttribute('href')))});
+  // clean URLs: /works instead of #works; old #links and ?lang= are folded into the path
+  const here=()=>location.hash.length>1?location.hash:location.pathname;
+  addEventListener('popstate',()=>show(keyOf(here()),false,anchorOf(here())));
+  {const h=here(),k=anchorOf(h)||keyOf(h);history.replaceState(null,'','/'+(k==='home'?'':k));show(keyOf(h),true,anchorOf(h))}})();
 </script>
 </body>
 </html>
