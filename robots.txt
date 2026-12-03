@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ta2mstudio.com/sitemap.xml
